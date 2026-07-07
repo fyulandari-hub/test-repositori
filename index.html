@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Simulasi Animasi JavaScript</title>
+    <style>
+      /* Nama  : Feninta Yulandari
+         NIM   : 25.12.3466
+          */
+
+      body { font-family: Arial, sans-serif; padding: 20px; background-color: #f9f9f9; }
+      h2 { color: #2c3e50; margin-bottom: 15px; }
+
+      #area-animasi {
+        width: 100%;
+        min-width: 500px;
+        height: 150px;
+        background-color: #f0f0f0;
+        position: relative;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+      }
+
+      #kotak {
+        width: 50px;
+        height: 50px;
+        background-color: red;
+        position: absolute;
+        left: 0px;
+        top: 50px;
+      }
+
+      button { margin-top: 14px; padding: 9px 22px; font-size: 14px; cursor: pointer; background-color: #2980b9; color: white; border: none; border-radius: 6px; }
+      button:hover { background-color: #1f6da8; }
+      #keterangan { margin-top: 10px; font-size: 13px; color: #555; }
+    </style>
+  </head>
+  <body>
+    <h2>Contoh Animasi JavaScript &amp; DOM</h2>
+
+    <div id="area-animasi">
+      <div id="kotak"></div>
+    </div>
+
+    <br />
+    <button onclick="mulaiAnimasi()">Jalankan Animasi</button>
+    <p id="keterangan">Klik tombol untuk menggerakkan kotak ke kanan.</p>
+
+    <script>
+      const kotak = document.getElementById("kotak");
+      const keterangan = document.getElementById("keterangan");
+      let posisiX = 0;
+
+      function gerak() {
+        if (posisiX < 400) {
+             posisiX += 2;
+             kotak.style.left = posisiX + "px";
+             keterangan.textContent = "Posisi kotak: " + posisiX + "px dari kiri";
+              requestAnimationFrame(gerak);
+             } else {
+                 posisiX = 400;
+                  kotak.style.left = "400px";
+                   keterangan.textContent = "Animasi selesai! Kotak berhenti di posisi 400px.";
+                 }
+                }
+
+      function mulaiAnimasi() {
+        posisiX = 0;
+        kotak.style.left = "0px";
+        keterangan.textContent = "Animasi berjalan...";
+        gerak();
+      }
+    </script>
+  </body>
+</html>

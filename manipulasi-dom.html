@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Belajar Seleksi Elemen DOM</title>
+    <style>
+      /* Nama  : Feninta Yulandari
+         NIM   : 25.12.3466
+        */
+
+      body { font-family: Arial, sans-serif; padding: 20px; background-color: #f9f9f9; }
+      #main-container { max-width: 750px; margin: 20px auto; background: #fff; padding: 20px 30px; border: 1px solid #ccc; border-radius: 8px; }
+      #judul-utama { font-size: 28px; font-weight: bold; margin-bottom: 10px; }
+      .paragraf-info { background-color: #fff; border: 1px solid #ddd; padding: 10px 15px; margin: 6px 0; border-radius: 4px; }
+      .highlight { background-color: yellow; }
+      .artikel-wrapper { margin-top: 20px; padding: 15px; border: 1px solid #eee; border-radius: 6px; background-color: #fdfdfd; }
+      .artikel-wrapper h2 { margin-top: 0; font-size: 20px; }
+      .link-baca { color: blue; text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <div id="main-container">
+      <h1 id="judul-utama">Latihan Seleksi DOM JavaScript</h1>
+
+      <p class="paragraf-info">Ini adalah paragraf info pertama dengan class.</p>
+      <p class="paragraf-info">Ini adalah paragraf info kedua dengan class.</p>
+
+      <p><span>Span ke-1</span> | <span>Span ke-2</span></p>
+
+      <div class="artikel-wrapper">
+        <h2>Judul Artikel</h2>
+        <p>Ini adalah contoh artikel yang akan kita seleksi menggunakan querySelector.
+          <a href="#" class="link-baca">Baca selengkapnya...</a>
+        </p>
+      </div>
+    </div>
+
+    <script>
+      console.log(
+        "%c--- PROSES SELEKSI DOM DIMULAI ---",
+        "color: green; font-weight: bold; font-size: 14px;"
+      );
+
+      // 1. SELEKSI BERDASARKAN ID (getElementById)
+      const judul = document.getElementById("judul-utama");
+      console.log("1. Berdasarkan ID:", judul);
+      judul.style.color = "#e74c3c";
+
+      // 2. SELEKSI BERDASARKAN CLASS NAME (getElementsByClassName)
+      const paragrafSama = document.getElementsByClassName("paragraf-info");
+      console.log("2. Berdasarkan Class Name (HTMLCollection):", paragrafSama);
+      console.log("Jumlah elemen dengan class tersebut:", paragrafSama.length);
+      if (paragrafSama.length > 0) {
+        paragrafSama[0].classList.add("highlight");
+      }
+
+      // 3. SELEKSI BERDASARKAN TAG NAME (getElementsByTagName)
+      const semuaSpan = document.getElementsByTagName("span");
+      console.log("3. Berdasarkan Tag Name (span):", semuaSpan);
+      Array.from(semuaSpan).forEach((span, indeks) => {
+        span.textContent = `Span ke-${indeks + 1} (Telah Diubah via JS)`;
+      });
+
+      // 4. SELECTIONS MENGGUNAKAN CSS SELECTORS
+      // a. querySelector
+      const linkArtikel = document.querySelector(".artikel-wrapper .link-baca");
+      console.log("4a. querySelector (CSS Selector):", linkArtikel);
+      linkArtikel.style.textDecoration = "none";
+      linkArtikel.style.color = "green";
+
+      // b. querySelectorAll
+      const semuaP_DiContainer = document.querySelectorAll("#main-container p");
+      console.log("4b. querySelectorAll (NodeList):", semuaP_DiContainer);
+      semuaP_DiContainer.forEach((p) => {
+        p.style.borderLeft = "4px solid #3498db";
+        p.style.paddingLeft = "10px";
+      });
+
+      // 5. HTML OBJECT SELECTIONS
+      console.log("5a. Objek Dokumen URL:", document.URL);
+      console.log("5b. Objek Head HTML:", document.head);
+      console.log("5c. Objek Body HTML:", document.body);
+      console.log("5d. Objek Judul Halaman (Title):", document.title);
+    </script>
+  </body>
+</html>

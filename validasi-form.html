@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Validasi JavaScript</title>
+    <style>
+      /* Nama  : Feninta Yulandari
+         NIM   : 25.12.3466
+          */
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: Arial, sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 30px 15px; }
+      .form-container { background-color: #fff; padding: 35px 40px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 480px; }
+      .form-container h2 { text-align: center; margin-bottom: 25px; color: #2c3e50; font-size: 22px; }
+      .form-group { margin-bottom: 16px; }
+      .form-group label { display: block; font-weight: bold; margin-bottom: 5px; color: #34495e; font-size: 14px; }
+      .form-group input, .form-group select { width: 100%; padding: 10px 14px; border: 1.5px solid #ccc; border-radius: 6px; font-size: 14px; outline: none; background-color: #fdfdfd; }
+      .form-group input:focus, .form-group select:focus { border-color: #3498db; }
+      .form-group input.invalid, .form-group select.invalid { border-color: #e74c3c; background-color: #fff5f5; }
+      .error-msg { display: none; color: #e74c3c; font-size: 12px; margin-top: 5px; }
+      .btn-submit { width: 100%; padding: 12px; background-color: #2980b9; color: white; font-size: 16px; font-weight: bold; border: none; border-radius: 6px; cursor: pointer; margin-top: 10px; }
+      .btn-submit:hover { background-color: #1f6da8; }
+      .success-alert { display: none; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; padding: 12px 16px; border-radius: 6px; margin-bottom: 18px; text-align: center; font-weight: bold; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <div class="form-container">
+      <h2>Registrasi Mahasiswa Amikom</h2>
+
+      <div class="success-alert" id="success-alert">
+        ✅ Registrasi berhasil! Data kamu telah tersimpan.
+      </div>
+
+      <form id="regForm">
+        <div class="form-group">
+          <label for="nama">Nama Lengkap</label>
+          <input type="text" id="nama" placeholder="Masukkan nama sesuai ijazah" />
+          <span class="error-msg" id="error-nama">Nama lengkap wajib diisi.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Aktif</label>
+          <input type="text" id="email" placeholder="contoh@email.com" />
+          <span class="error-msg" id="error-email">Email wajib diisi.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="prodi">Program Studi</label>
+          <select id="prodi">
+            <option value="">-- Pilih Program Studi --</option>
+            <option value="si">S1 Sistem Informasi</option>
+            <option value="ti">S1 Teknik Informatika</option>
+            <option value="dsi">D3 Sistem Informasi</option>
+            <option value="ka">S1 Komputerisasi Akuntansi</option>
+          </select>
+          <span class="error-msg" id="error-prodi">Silakan pilih program studi Anda.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password Akun</label>
+          <input type="password" id="password" placeholder="Minimal 8 karakter" />
+          <span class="error-msg" id="error-password">Password harus minimal 8 karakter.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Konfirmasi Password</label>
+          <input type="password" id="confirmPassword" placeholder="Ulangi password" />
+          <span class="error-msg" id="error-confirm">Konfirmasi password wajib diisi.</span>
+        </div>
+
+        <button type="submit" class="btn-submit">Daftar Sekarang</button>
+      </form>
+    </div>
+
+    <script>
+      // Nama  : Feninta Yulandari
+      // NIM   : 25.12.3466
+
+      const form = document.getElementById("regForm");
+      const successAlert = document.getElementById("success-alert");
+
+      function tunjukkanError(inputElement, errorElement, tampilkan, pesanKustom = "") {
+        if (tampilkan) {
+          inputElement.classList.add("invalid");
+          errorElement.style.display = "block";
+          if (pesanKustom) errorElement.textContent = pesanKustom;
+        } else {
+          inputElement.classList.remove("invalid");
+          errorElement.style.display = "none";
+        }
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const nama = document.getElementById("nama");
+        const email = document.getElementById("email");
+        const prodi = document.getElementById("prodi");
+        const password = document.getElementById("password");
+        const confirmPassword = document.getElementById("confirmPassword");
+
+        const errNama = document.getElementById("error-nama");
+        const errEmail = document.getElementById("error-email");
+        const errProdi = document.getElementById("error-prodi");
+        const errPassword = document.getElementById("error-password");
+        const errConfirm = document.getElementById("error-confirm");
+
+        let formValid = true;
+
+        // Validasi 1: Nama wajib isi
+        if (nama.value.trim() === "") {
+          tunjukkanError(nama, errNama, true);
+          formValid = false;
+        } else {
+          tunjukkanError(nama, errNama, false);
+        }
+
+        // Validasi 2: Format email via Regex
+        const emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9-]+\.[a-zA-Z]{2,6}$/;
+        if (email.value.trim() === "") {
+          tunjukkanError(email, errEmail, true, "Email wajib diisi.");
+          formValid = false;
+        } else if (!emailPattern.test(email.value.trim())) {
+          tunjukkanError(email, errEmail, true, "Format email tidak valid.");
+          formValid = false;
+        } else {
+          tunjukkanError(email, errEmail, false);
+        }
+
+        // Validasi 3: Pilihan dropdown prodi
+        if (prodi.value === "") {
+          tunjukkanError(prodi, errProdi, true);
+          formValid = false;
+        } else {
+          tunjukkanError(prodi, errProdi, false);
+        }
+
+        // Validasi 4: Minimal panjang password
+        if (password.value.length < 8) {
+          tunjukkanError(password, errPassword, true);
+          formValid = false;
+        } else {
+          tunjukkanError(password, errPassword, false);
+        }
+
+        // Validasi 5: Kesesuaian 2 input password
+        if (confirmPassword.value === "") {
+          tunjukkanError(confirmPassword, errConfirm, true, "Konfirmasi password wajib diisi.");
+          formValid = false;
+        } else if (password.value !== confirmPassword.value) {
+          tunjukkanError(confirmPassword, errConfirm, true, "Konfirmasi password tidak cocok.");
+          formValid = false;
+        } else {
+          tunjukkanError(confirmPassword, errConfirm, false);
+        }
+
+        // Jika semua validasi lolos
+        if (formValid) {
+          successAlert.style.display = "block";
+          form.reset();
+          setTimeout(() => {
+            successAlert.style.display = "none";
+          }, 4000);
+        }
+      });
+    </script>
+  </body>
+</html>
